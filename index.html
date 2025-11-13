@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTEC - Sustentabilidade Inteligente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            color: #333;
+            max-width: 480px;
+            margin: 0 auto;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            background-color: white;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Tela de Seleção de Perfil */
+        .profile-select-screen {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .profile-logo {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .profile-logo i {
+            font-size: 36px;
+        }
+        
+        .profile-subtitle {
+            font-size: 16px;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+        
+        .profile-options {
+            width: 100%;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .profile-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .profile-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .profile-option.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2E7D32;
+            border-color: #4CAF50;
+        }
+        
+        .option-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .option-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .option-description {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Tela de Login */
+        .login-screen {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            display: none;
+        }
+        
+        .login-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .back-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .login-logo {
+            font-size: 32px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .login-subtitle {
+            font-size: 16px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .login-form {
+            width: 100%;
+            max-width: 320px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+        
+        .login-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: white;
+            color: #2E7D32;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-button:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .login-terms {
+            font-size: 12px;
+            margin-top: 20px;
+            opacity: 0.7;
+            line-height: 1.4;
+        }
+        
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            color: white;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .header-subtitle {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .header-time {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Navigation */
+        .app-nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: #1B5E20;
+            padding: 10px 0;
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+        }
+        
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .nav-item i {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        
+        .nav-item.active {
+            background-color: #4CAF50;
+        }
+        
+        /* Content */
+        .app-content {
+            padding: 15px;
+            min-height: calc(100vh - 140px);
+            background-color: #f8f9fa;
+        }
+        
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cards */
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2E7D32;
+        }
+        
+        /* Perfil Administrativo */
+        .profile-admin {
+            text-align: center;
+        }
+        
+        .admin-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+        }
+        
+        .admin-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .admin-role {
+            color: #757575;
+            margin-bottom: 20px;
+        }
+        
+        /* Gráfico de Pontuação */
+        .score-chart {
+            margin: 25px 0;
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+        
+        .chart-bar {
+            width: 50px;
+            background: linear-gradient(to top, #4CAF50, #2E7D32);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        
+        .chart-label {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #333;
+            text-align: center;
+        }
+        
+        .chart-y-axis {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #757575;
+        }
+        
+        /* Alertas */
+        .alert-card {
+            background-color: #FFF3E0;
+            border-left: 4px solid #FF9800;
+        }
+        
+        .alert-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .alert-icon {
+            color: #FF9800;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .alert-title {
+            font-weight: bold;
+            color: #E65100;
+        }
+        
+        .alert-content {
+            color: #757575;
+            line-height: 1.4;
+        }
+        
+        /* Perfil do Aluno */
+        .student-points {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .points-card {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            width: 45%;
+        }
+        
+        .points-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 5px;
+        }
+        
+        .points-label {
+            font-size: 12px;
+            color: #757575;
+        }
+        
+        /* Ranking */
+        .ranking-tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            background-color: #E8F5E9;
+            border-radius: 20px;
+            padding: 5px;
+        }
+        
+        .ranking-tab {
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .ranking-tab.active {
+            background-color: #2E7D32;
+            color: white;
+        }
+        
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        .position {
+            font-weight: bold;
+            width: 40px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .class-name {
+            flex-grow: 1;
+            margin-left: 10px;
+            font-size: 16px;
+        }
+        
+        .ranking-points {
+            font-weight: bold;
+            color: #2E7D32;
+            font-size: 16px;
+        }
+        
+        /* Desafios */
+        .challenge-card {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-left: 4px solid #2E7D32;
+            background-color: #E8F5E9;
+            border-radius: 8px;
+        }
+        
+        .challenge-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .challenge-description {
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        /* Feedback */
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 120px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .submit-button {
+            background-color: #FFC107;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .warning {
+            font-size: 12px;
+            color: #757575;
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            max-width: 90%;
+        }
+        
+        .notification.show {
+            display: block;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { bottom: 20px; opacity: 0; }
+            to { bottom: 80px; opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tela de Seleção de Perfil -->
+    <div id="profile-select-screen" class="profile-select-screen">
+        <div class="profile-logo">
+            <i class="fas fa-leaf"></i>
+            <span>EcoTEC</span>
+        </div>
+        <div class="profile-subtitle">Sustentabilidade Inteligente</div>
+        
+        <div class="profile-options">
+            <div class="profile-option" data-profile="student">
+                <div class="option-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="option-title">Aluno</div>
+                <div class="option-description">Acesse seu perfil de estudante</div>
+            </div>
+            
+            <div class="profile-option" data-profile="teacher">
+                <div class="option-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="option-title">Professor</div>
+                <div class="option-description">Acesse o painel administrativo</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Login para Aluno -->
+    <div id="student-login-screen" class="login-screen">
+        <div class="login-header">
+            <button class="back-button" id="back-from-student">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="login-logo">
+                <i class="fas fa-user-graduate"></i>
+                <span>Aluno</span>
+            </div>
+        </div>
+        
+        <div class="login-subtitle">Entre com suas credenciais</div>
+        
+        <div class="login-form">
+            <div class="form-group">
+                <label class="form-label">E-mail institucional</label>
+                <input type="email" class="form-input" placeholder="aluno@etec.sp.gov.br" id="student-email">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Senha</label>
+                <input type="password" class="form-input" placeholder="Sua senha" id="student-password">
+            </div>
+            
+            <button class="login-button" id="student-login-button">
+                Entrar como Aluno
+            </button>
+            
+            <div class="login-terms">
+                Ao clicar em entrar, você concorda com os nossos<br>
+                Termos de Serviço e com a Política de Privacidade
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Login para Professor -->
+    <div id="teacher-login-screen" class="login-screen">
+        <div class="login-header">
+            <button class="back-button" id="back-from-teacher">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="login-logo">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Professor</span>
+            </div>
+        </div>
+        
+        <div class="login-subtitle">Entre com suas credenciais</div>
+        
+        <div class="login-form">
+            <div class="form-group">
+                <label class="form-label">E-mail institucional</label>
+                <input type="email" class="form-input" placeholder="professor@etec.sp.gov.br" id="teacher-email">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Senha</label>
+                <input type="password" class="form-input" placeholder="Sua senha" id="teacher-password">
+            </div>
+            
+            <button class="login-button" id="teacher-login-button">
+                Entrar como Professor
+            </button>
+            
+            <div class="login-terms">
+                Ao clicar em entrar, você concorda com os nossos<br>
+                Termos de Serviço e com a Política de Privacidade
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplicativo Principal -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Header -->
+        <div class="app-header">
+            <div class="header-info">
+                <div class="header-avatar">
+                    <i class="fas fa-user" id="header-avatar-icon"></i>
+                </div>
+                <div class="header-text">
+                    <div class="header-title" id="header-title">Perfil do Aluno</div>
+                    <div class="header-subtitle" id="header-subtitle">Kauã Gonçalves</div>
+                </div>
+            </div>
+            <div>
+                <div class="header-time" id="current-time">9:41</div>
+                <button class="logout-btn" id="logout-button">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="app-nav">
+            <a href="#" class="nav-item active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="#" class="nav-item" data-page="ranking">
+                <i class="fas fa-trophy"></i>
+                <span>Ranking</span>
+            </a>
+            <a href="#" class="nav-item" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+            <a href="#" class="nav-item" data-page="challenges">
+                <i class="fas fa-flag"></i>
+                <span>Desafios</span>
+            </a>
+            <a href="#" class="nav-item" data-page="feedback">
+                <i class="fas fa-comment-alt"></i>
+                <span>Feedback</span>
+            </a>
+        </div>
+        
+        <!-- Content -->
+        <div class="app-content">
+            <!-- Página Inicial (Diferente para Aluno e Professor) -->
+            <div id="home-screen" class="screen active">
+                <!-- Conteúdo será carregado dinamicamente baseado no tipo de usuário -->
+            </div>
+            
+            <!-- Página de Ranking -->
+            <div id="ranking-screen" class="screen">
+                <div class="card">
+                    <div class="card-title">Ranking de Turmas</div>
+                    
+                    <div class="ranking-tabs">
+                        <div class="ranking-tab active" data-period="7">7 DIAS</div>
+                        <div class="ranking-tab" data-period="30">30 DIAS</div>
+                        <div class="ranking-tab" data-period="all">ALL TIME</div>
+                    </div>
+                    
+                    <div class="ranking-item">
+                        <div class="position">1°</div>
+                        <div class="class-name">2ª Ciências da Natureza</div>
+                        <div class="ranking-points">73</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="position">2°</div>
+                        <div class="class-name">1ª AMS</div>
+                        <div class="ranking-points">68</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="position">3°</div>
+                        <div class="class-name">1ª Matemática</div>
+                        <div class="ranking-points">65</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="position">4°</div>
+                        <div class="class-name">3ª Desenvolvimento</div>
+                        <div class="ranking-points">58</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="position">5°</div>
+                        <div class="class-name">2ª Humanas</div>
+                        <div class="ranking-points">52</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Contribuição por Série</div>
+                    <div class="score-chart">
+                        <div class="chart-bar" style="height: 80%; width: 60px;">
+                            <div>3°ANO</div>
+                        </div>
+                        <div class="chart-bar" style="height: 60%; width: 60px;">
+                            <div>1°ANO</div>
+                        </div>
+                        <div class="chart-bar" style="height: 70%; width: 60px;">
+                            <div>2°ANO</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Página de Perfil -->
+            <div id="profile-screen" class="screen">
+                <!-- Conteúdo será carregado dinamicamente baseado no tipo de usuário -->
+            </div>
+            
+            <!-- Página de Desafios -->
+            <div id="challenges-screen" class="screen">
+                <div class="card">
+                    <div class="card-title">Desafios Diários</div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-title">RECICLAR 15</div>
+                        <div class="challenge-description">CAIXINHAS DE SUCO</div>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-title">ESVAZIAR A LIXEIRA</div>
+                        <div class="challenge-description">INORGÂNICA</div>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-title">RECOLHER O MÁXIMO</div>
+                        <div class="challenge-description">DE PAPÉIS DAS SALAS DE AULA</div>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-title">SEPARAR O LIXO ORGÂNICO</div>
+                        <div class="challenge-description">DO INORGÂNICO</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Missões da Semana</div>
+                    <div class="challenge-card">
+                        <div class="challenge-title">OFICINA SUSTENTÁVEL</div>
+                        <div class="challenge-description">PARTICIPAR DA OFICINA DE RECICLAGEM</div>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-title">COLETA DE ELETRÔNICOS</div>
+                        <div class="challenge-description">ENTREGAR 1 ITEM ELETRÔNICO PARA RECICLAGEM</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Página de Feedback -->
+            <div id="feedback-screen" class="screen">
+                <div class="card">
+                    <div class="card-title">Críticas e Sugestões</div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-title">ESCREVER UMA CRÍTICA</div>
+                        <div class="challenge-description">(SERÁ ENVIADO À COORDENAÇÃO)</div>
+                    </div>
+                    
+                    <textarea placeholder="Digite sua crítica aqui..." id="criticism-text"></textarea>
+                    <button class="login-button" id="submit-criticism-btn">
+                        <i class="fas fa-paper-plane"></i> ENVIAR CRÍTICA
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="challenge-card">
+                        <div class="challenge-title">ESCREVER UMA SUGESTÃO</div>
+                        <div class="challenge-description">(APARECERÁ NO PAINEL DE NOTÍCIAS E RECADOS)</div>
+                    </div>
+                    
+                    <textarea placeholder="Digite sua sugestão aqui..." id="suggestion-text"></textarea>
+                    <button class="login-button submit-button" id="submit-suggestion-btn">
+                        <i class="fas fa-lightbulb"></i> ENVIAR SUGESTÃO
+                    </button>
+                </div>
+                
+                <div class="warning">
+                    É PROIBIDO ENVIAR PALAVRÕES, OFENSAS E COISAS NÃO RELACIONADAS AO APP
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notificação -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Elementos da interface
+        const profileSelectScreen = document.getElementById('profile-select-screen');
+        const studentLoginScreen = document.getElementById('student-login-screen');
+        const teacherLoginScreen = document.getElementById('teacher-login-screen');
+        const app = document.getElementById('app');
+        
+        // Botões de seleção de perfil
+        const profileOptions = document.querySelectorAll('.profile-option');
+        
+        // Botões de navegação
+        const backFromStudent = document.getElementById('back-from-student');
+        const backFromTeacher = document.getElementById('back-from-teacher');
+        
+        // Botões de login
+        const studentLoginBtn = document.getElementById('student-login-button');
+        const teacherLoginBtn = document.getElementById('teacher-login-button');
+        const studentEmail = document.getElementById('student-email');
+        const studentPassword = document.getElementById('student-password');
+        const teacherEmail = document.getElementById('teacher-email');
+        const teacherPassword = document.getElementById('teacher-password');
+        
+        // Elementos do app principal
+        const navItems = document.querySelectorAll('.nav-item');
+        const screens = document.querySelectorAll('.screen');
+        const rankingTabs = document.querySelectorAll('.ranking-tab');
+        const headerTitle = document.getElementById('header-title');
+        const headerSubtitle = document.getElementById('header-subtitle');
+        const headerAvatarIcon = document.getElementById('header-avatar-icon');
+        const currentTime = document.getElementById('current-time');
+        const logoutButton = document.getElementById('logout-button');
+        const notification = document.getElementById('notification');
+        
+        // Botões de ação
+        const submitCriticismBtn = document.getElementById('submit-criticism-btn');
+        const submitSuggestionBtn = document.getElementById('submit-suggestion-btn');
+        const criticismText = document.getElementById('criticism-text');
+        const suggestionText = document.getElementById('suggestion-text');
+        
+        // Estado da aplicação
+        let currentUserType = null; // 'student' ou 'teacher'
+        let currentPage = 'home';
+        
+        // Templates para diferentes tipos de usuário
+        const studentHomeTemplate = `
+            <div class="card profile-admin">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="admin-name">Kauã Gonçalves</div>
+                <div class="admin-role">1ª AMS</div>
+                
+                <div class="student-points">
+                    <div class="points-card">
+                        <div class="points-value">9</div>
+                        <div class="points-label">PONTOS INDIVIDUAIS</div>
+                    </div>
+                    <div class="points-card">
+                        <div class="points-value">68</div>
+                        <div class="points-label">PONTOS DA TURMA</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Pontuação semanal da turma</div>
+                    <div class="score-chart">
+                        <div class="chart-y-axis">
+                            <span>80</span>
+                            <span>70</span>
+                            <span>60</span>
+                            <span>50</span>
+                            <span>40</span>
+                            <span>30</span>
+                            <span>0</span>
+                        </div>
+                        <div class="chart-container">
+                            <div>
+                                <div class="chart-bar" style="height: 73%;">73</div>
+                                <div class="chart-label">2° CN</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 68%;">68</div>
+                                <div class="chart-label">1° AMS</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 65%;">65</div>
+                                <div class="chart-label">1° MAT</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Desafios em Andamento</div>
+                    <div class="challenge-card">
+                        <div class="challenge-title">RECICLAR CAIXINHAS DE SUCO</div>
+                        <div class="challenge-description">Progresso: 8/15</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        const teacherHomeTemplate = `
+            <div class="card profile-admin">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="admin-name">Prof. Rodrigo Albino</div>
+                <div class="admin-role">Perfil administrativo</div>
+                
+                <div class="card">
+                    <div class="card-title">Pontuação semanal</div>
+                    <div class="score-chart">
+                        <div class="chart-y-axis">
+                            <span>80</span>
+                            <span>70</span>
+                            <span>60</span>
+                            <span>50</span>
+                            <span>40</span>
+                            <span>30</span>
+                            <span>0</span>
+                        </div>
+                        <div class="chart-container">
+                            <div>
+                                <div class="chart-bar" style="height: 73%;">73</div>
+                                <div class="chart-label">2ª Ciências da Natureza</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 68%;">68</div>
+                                <div class="chart-label">1ª AMS</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 65%;">65</div>
+                                <div class="chart-label">1ª Matemática</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card alert-card">
+                    <div class="alert-header">
+                        <i class="fas fa-exclamation-triangle alert-icon"></i>
+                        <div class="alert-title">Alerta</div>
+                    </div>
+                    <div class="alert-content">
+                        O aluno Kauã Gonçalves foi visto jogando lixo no chão<br>
+                        <strong>-3 pts</strong>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Ações Rápidas</div>
+                    <button class="login-button" style="margin-bottom: 10px;">
+                        <i class="fas fa-plus-circle"></i> ATRIBUIR PONTOS
+                    </button>
+                    <button class="login-button">
+                        <i class="fas fa-minus-circle"></i> ATRIBUIR PENALIDADE
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        const studentProfileTemplate = `
+            <div class="card profile-admin">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="admin-name">Kauã Gonçalves</div>
+                <div class="admin-role">1ª AMS</div>
+                
+                <div class="student-points">
+                    <div class="points-card">
+                        <div class="points-value">9</div>
+                        <div class="points-label">PONTOS INDIVIDUAIS</div>
+                    </div>
+                    <div class="points-card">
+                        <div class="points-value">68</div>
+                        <div class="points-label">PONTOS DA TURMA</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Conquistas</div>
+                    <div class="challenge-card">
+                        <div class="challenge-title">GUARDIÃO VERDE</div>
+                        <div class="challenge-description">30 dias sem penalidades</div>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-title">RECICLADOR MESTRE</div>
+                        <div class="challenge-description">100 itens reciclados</div>
+                    </div>
+                </div>
+                
+                <div class="card alert-card">
+                    <div class="alert-header">
+                        <i class="fas fa-exclamation-circle alert-icon"></i>
+                        <div class="alert-title">Penalidades Recentes</div>
+                    </div>
+                    <div class="alert-content">
+                        <strong>Jogou lixo no chão:</strong> -3 pts<br>
+                        <strong>Descarte incorreto:</strong> -2 pts
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        const teacherProfileTemplate = `
+            <div class="card profile-admin">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="admin-name">Prof. Rodrigo Albino</div>
+                <div class="admin-role">Perfil administrativo</div>
+                
+                <div class="card">
+                    <div class="card-title">Turmas Sob Minha Responsabilidade</div>
+                    <div class="challenge-card">
+                        <div class="challenge-title">1ª AMS</div>
+                        <div class="challenge-description">68 pontos | 25 alunos</div>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-title">2ª Ciências da Natureza</div>
+                        <div class="challenge-description">73 pontos | 30 alunos</div>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-title">1ª Matemática</div>
+                        <div class="challenge-description">65 pontos | 28 alunos</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Estatísticas do Mês</div>
+                    <div class="student-points">
+                        <div class="points-card">
+                            <div class="points-value">156</div>
+                            <div class="points-label">PONTOS ATRIBUÍDOS</div>
+                        </div>
+                        <div class="points-card">
+                            <div class="points-value">24</div>
+                            <div class="points-label">PENALIDADES</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Atualizar relógio
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+            currentTime.textContent = timeString;
+        }
+        
+        setInterval(updateClock, 60000);
+        updateClock();
+        
+        // Seleção de perfil
+        profileOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const profileType = this.getAttribute('data-profile');
+                
+                // Remove a classe active de todas as opções
+                profileOptions.forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                // Adiciona a classe active à opção clicada
+                this.classList.add('active');
+                
+                // Mostra a tela de login correspondente após um breve delay
+                setTimeout(() => {
+                    profileSelectScreen.style.display = 'none';
+                    if (profileType === 'student') {
+                        studentLoginScreen.style.display = 'flex';
+                    } else {
+                        teacherLoginScreen.style.display = 'flex';
+                    }
+                }, 300);
+            });
+        });
+        
+        // Voltar para seleção de perfil
+        backFromStudent.addEventListener('click', function() {
+            studentLoginScreen.style.display = 'none';
+            profileSelectScreen.style.display = 'flex';
+        });
+        
+        backFromTeacher.addEventListener('click', function() {
+            teacherLoginScreen.style.display = 'none';
+            profileSelectScreen.style.display = 'flex';
+        });
+        
+        // Login do aluno
+        studentLoginBtn.addEventListener('click', function() {
+            if (!studentEmail.value || !studentEmail.value.includes('@etec.sp.gov.br')) {
+                showNotification('Por favor, use seu e-mail institucional da ETEC');
+                return;
+            }
+            
+            if (!studentPassword.value) {
+                showNotification('Por favor, insira sua senha');
+                return;
+            }
+            
+            showLoading(this);
+            setTimeout(() => {
+                currentUserType = 'student';
+                setupUserInterface();
+                studentLoginScreen.style.display = 'none';
+                app.style.display = 'block';
+                showNotification('Login realizado com sucesso!');
+            }, 1500);
+        });
+        
+        // Login do professor
+        teacherLoginBtn.addEventListener('click', function() {
+            if (!teacherEmail.value || !teacherEmail.value.includes('@etec.sp.gov.br')) {
+                showNotification('Por favor, use seu e-mail institucional da ETEC');
+                return;
+            }
+            
+            if (!teacherPassword.value) {
+                showNotification('Por favor, insira sua senha');
+                return;
+            }
+            
+            showLoading(this);
+            setTimeout(() => {
+                currentUserType = 'teacher';
+                setupUserInterface();
+                teacherLoginScreen.style.display = 'none';
+                app.style.display = 'block';
+                showNotification('Login realizado com sucesso!');
+            }, 1500);
+        });
+        
+        // Configurar interface baseada no tipo de usuário
+        function setupUserInterface() {
+            if (currentUserType === 'student') {
+                headerTitle.textContent = 'Perfil do Aluno';
+                headerSubtitle.textContent = 'Kauã Gonçalves';
+                headerAvatarIcon.className = 'fas fa-user-graduate';
+                
+                // Carregar templates para aluno
+                document.getElementById('home-screen').innerHTML = studentHomeTemplate;
+                document.getElementById('profile-screen').innerHTML = studentProfileTemplate;
+            } else {
+                headerTitle.textContent = 'Perfil Administrativo';
+                headerSubtitle.textContent = 'Prof. Rodrigo Albino';
+                headerAvatarIcon.className = 'fas fa-user-tie';
+                
+                // Carregar templates para professor
+                document.getElementById('home-screen').innerHTML = teacherHomeTemplate;
+                document.getElementById('profile-screen').innerHTML = teacherProfileTemplate;
+            }
+        }
+        
+        // Logout
+        logoutButton.addEventListener('click', function() {
+            app.style.display = 'none';
+            profileSelectScreen.style.display = 'flex';
+            
+            // Resetar formulários
+            studentEmail.value = '';
+            studentPassword.value = '';
+            teacherEmail.value = '';
+            teacherPassword.value = '';
+            
+            showNotification('Logout realizado com sucesso!');
+        });
+        
+        // Navegação entre páginas
+        navItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove a classe active de todos os itens de navegação
+                navItems.forEach(navItem => {
+                    navItem.classList.remove('active');
+                });
+                
+                // Adiciona a classe active ao item clicado
+                this.classList.add('active');
+                
+                // Oculta todas as páginas
+                screens.forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                
+                // Mostra a página correspondente
+                const pageId = this.getAttribute('data-page') + '-screen';
+                document.getElementById(pageId).classList.add('active');
+                currentPage = this.getAttribute('data-page');
+            });
+        });
+        
+        // Alternar entre abas de ranking
+        rankingTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove a classe active de todas as abas
+                rankingTabs.forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Adiciona a classe active à aba clicada
+                this.classList.add('active');
+                
+                // Aqui você implementaria a lógica para carregar os dados do período selecionado
+                const period = this.getAttribute('data-period');
+                showNotification(`Ranking de ${this.textContent} carregado`);
+            });
+        });
+        
+        // Mostrar notificação
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Mostrar loading
+        function showLoading(button) {
+            const originalText = button.innerHTML;
+            button.innerHTML = '<div class="loading"></div> Carregando...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1500);
+        }
+        
+        // Envio de feedback
+        if (submitCriticismBtn) {
+            submitCriticismBtn.addEventListener('click', function() {
+                if (criticismText.value.trim() === '') {
+                    showNotification('Por favor, escreva uma crítica antes de enviar.');
+                    return;
+                }
+                showLoading(this);
+                setTimeout(() => {
+                    showNotification('Crítica enviada com sucesso!');
+                    criticismText.value = '';
+                }, 1000);
+            });
+        }
+        
+        if (submitSuggestionBtn) {
+            submitSuggestionBtn.addEventListener('click', function() {
+                if (suggestionText.value.trim() === '') {
+                    showNotification('Por favor, escreva uma sugestão antes de enviar.');
+                    return;
+                }
+                showLoading(this);
+                setTimeout(() => {
+                    showNotification('Sugestão enviada com sucesso!');
+                    suggestionText.value = '';
+                }, 1000);
+            });
+        }
+        
+        // Permitir login com Enter
+        studentEmail.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                studentLoginBtn.click();
+            }
+        });
+        
+        studentPassword.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                studentLoginBtn.click();
+            }
+        });
+        
+        teacherEmail.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                teacherLoginBtn.click();
+            }
+        });
+        
+        teacherPassword.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                teacherLoginBtn.click();
+            }
+        });
+        
+        // Simular notificação do Paperboy (mascote)
+        setTimeout(() => {
+            if (profileSelectScreen.style.display !== 'none') {
+                showNotification('🌱 Bem-vindo ao EcoTEC! Escolha seu perfil para começar.');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
